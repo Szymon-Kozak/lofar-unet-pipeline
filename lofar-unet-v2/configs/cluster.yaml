@@ -1,0 +1,16 @@
+# Cluster overrides for blc00_swe / blc00_irl.
+#
+# Keeps run outputs on /datax2 outside the git checkout so `git pull --ff-only`
+# always stays clean. Filterbank and site data roots come from config.py defaults.
+#
+# Usage:
+#   python train.py --config configs/cluster.yaml --mode high_time --seeds 0 1 2
+
+paths:
+  training_runs: /datax2/szymon/runs
+
+# Optional per-node overrides:
+# training:
+#   batch_size: 64
+#   num_workers: 8
+#   compile: true

@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+
+# Run artifacts
+training_runs/
+optuna.db*
+*.journal
+tuning_results_*.csv
+inference_result.png
+candidates.csv
+*.fil
+*.h5
+*.pth
+*.pt
+
+# OS
+.DS_Store

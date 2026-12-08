@@ -1,0 +1,32 @@
+# Environment-specific overrides for the lofar-unet pipeline.
+#
+# Algorithm defaults live in src/lofar_unet/config.py (dataclasses).
+# This file overrides paths (and optionally training defaults) for a given
+# machine. It is looked up at <project root>/configs/default.yaml, or pass an
+# explicit file with --config.
+#
+# If a filterbank path does not exist at runtime the pipeline automatically
+# falls back to synthetic backgrounds (with a warning), so this file is safe
+# to keep on machines without /datax2.
+
+paths:
+  # Where run directories are created (relative to the current working dir).
+  training_runs: training_runs
+
+  # Real background noise per mode (Breakthrough-Listen style rawspec products).
+  filterbanks:
+    high_freq: /datax2/projects/LOFTS/2024-10-09/B1508+55/B1508+55.rawspec.0000.fil
+    high_time: /datax2/projects/LOFTS/2024-10-09/B1508+55/B1508+55.rawspec.0001.fil
+    mid_res: /datax2/projects/LOFTS/2024-10-09/B1508+55/B1508+55.rawspec.0002.fil
+
+  # Roots searched by validate.py for the two sites' candidate files.
+  swe_data_root: /datax2/oto/split_filterbanks/
+  irl_data_root: /datax2/szymon/ml_project/sandbox/irish_data/
+
+# Optional: override any TrainConfig field, e.g.
+# training:
+#   batch_size: 64
+#   num_workers: 12
+#   compile: true
+#   n_eval: 131072    # about 105,000 mismatches: resolves a false-positive rate of 1e-4
+#                     # (the default 16384 resolves 1e-3; 1e-2 needs 1250)

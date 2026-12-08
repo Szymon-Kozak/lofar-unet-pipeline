@@ -1,0 +1,12 @@
+# OS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Reference PDFs (large binaries; keep local only)
+*.pdf
+
+# Local/private cluster skill (kept in ~/.copilot/skills/cluster-ops/, never in public git)
+.github/skills/cluster-ops/

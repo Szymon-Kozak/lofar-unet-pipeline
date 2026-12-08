@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lofar-unet"
+version = "2.0.0"
+description = "Siamese U-Net pipeline for two-site coincidence verification of candidate signals in LOFAR filterbank data"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.1",
+    "numpy",
+    "astropy",
+    "blimpy",
+    "setigen",
+    "setuptools<81",  # blimpy 2.1.4 imports the legacy pkg_resources API
+    "pandas",
+    "matplotlib",
+    "tqdm",
+    "pyyaml",
+    "scikit-learn",
+    "optuna>=3.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
