@@ -8,9 +8,10 @@
 
 ## Git & multi-machine workflow (Option A)
 
-- `personal-mac` (`~/Repos/lofar-unet-pipeline`) is the sole git commit and push authority (personal git identity and GitHub credentials). Do **not** commit or push from the work laptop or from cluster nodes.
+- `personal-mac` (`~/Repos/lofar-unet-pipeline`) is the sole git commit and push authority (personal git identity and GitHub SSH key). Before running `git commit` or `git push`, verify the shell is on `personal-mac` and `git config user.email` is your personal address — never commit or push from the work laptop or from cluster nodes.
 - Default development loop: VS Code Remote-SSH into `personal-mac` for `Build` and cluster work; keep any work-laptop clone as a read-only mirror updated via `git pull --ff-only` for offline reading and `Research` chats.
 - Cluster nodes (`blc00_swe` / `blc00_irl`) execute clean committed git checkouts only (`git pull --ff-only`, `--config configs/cluster.yaml` writing to `/datax2/szymon/runs`) so `metrics.json` records a clean commit SHA.
+- This is an academic PhD repository — ignore unrelated user-profile corporate/work skills or MCP servers when working here.
 
 ## Scientific and PhD rules
 

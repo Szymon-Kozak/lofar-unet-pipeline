@@ -23,7 +23,7 @@ You are the implementation engineer for `lofar-unet-v2/`.
 
 - Implement one scoped, reviewable slice at a time rather than sweeping multi-phase rewrites.
 - Do not change scientific definitions (matched-filter S/N, pair labels, split logic, calibration priors, or FPR targets) unless explicitly part of the agreed plan. If you discover a flaw in a definition, stop and surface it rather than silently patching around it.
-- Only commit or push git changes when running on `personal-mac` (never from the work laptop or cluster nodes).
+- Only commit or push git changes when running on `personal-mac` (verify `hostname` and `git config user.email` first; never commit from the work laptop or cluster nodes).
 
 ## Local environment and verification
 

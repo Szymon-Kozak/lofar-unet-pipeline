@@ -27,7 +27,7 @@ argument-hint: "[optional task description to route to an agent and model]"
 
 1. **Plan (`Research`)**: Pick one item from `lofar-unet-v2/docs/PHD_ROADMAP.md` (works on `personal-mac` via Remote-SSH or offline on the read-only work-laptop mirror). Agree on hypothesis, cheapest test, kill criterion, and small slices.
 2. **Audit plan (`Critic`)**: Delegate to `Critic` (or open a fresh `Critic` chat) to catch leakage, S/N, or statistical flaws before coding.
-3. **Implement & commit (`Build` on `personal-mac` via Remote-SSH)**: Build one reviewable slice at a time. Run `pytest` and a `/tmp` MPS smoke run (`--runs-dir /tmp/lofar-smoke`). Review the diff, then commit and push from `personal-mac`.
+3. **Implement & commit (`Build` on `personal-mac` via Remote-SSH)**: Connect to `personal-mac` at `~/Repos/lofar-unet-pipeline` (select `lofar-unet-v2/.venv/bin/python`; first connect installs `~/.vscode-server`). Build one reviewable slice at a time, run `pytest` and a `/tmp` MPS smoke run (`--runs-dir /tmp/lofar-smoke`), review the diff, then commit and push from `personal-mac` over SSH.
 4. **Run on cluster (`Build` + `/cluster-ops`, picker on `MAI Code 2 Flash`)**: `git pull --ff-only` on `blc00_swe`/`blc00_irl`, launch multi-seed jobs with `--config configs/cluster.yaml`, and pull back `metrics.json`, `history.jsonl`, and plots (excluding `*.pt`).
 5. **Interpret (`Research` + optional `Critic`)**: Inspect saved outputs, compare against the kill criterion, update `PHD_ROADMAP.md` or drop the idea, and `git pull --ff-only` on the work laptop whenever you want its read-only copy refreshed.
 
