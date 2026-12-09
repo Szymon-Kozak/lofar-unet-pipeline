@@ -1,0 +1,19 @@
+# Cluster overrides for blc00_irl (Ireland, RTX 2080 Ti 11 GB, driver 550.78, 20 CPUs).
+#
+# Empirically tuned on blc00_irl (torch 2.6.0+cu124):
+#   - compile: true cuts peak VRAM from OOM (>10.75 GiB) to 6.21 GiB at batch_size=32
+#     and boosts high_time/mid_res throughput ~55% (~127 pairs/s end-to-end).
+#   - num_workers: 8 feeds high_time (6.8 GB .fil) with ~0.56 GiB COW RAM overhead.
+#   - Note: /tmp is mounted noexec on blc00_irl; set TMPDIR, TRITON_CACHE_DIR, and
+#     TORCHINDUCTOR_CACHE_DIR under /datax2/szymonk/.cache/ (set in ~/.bashrc).
+#
+# Usage:
+#   python train.py --config configs/cluster_irl.yaml --mode high_time --seeds 0 1 2
+
+paths:
+  training_runs: /datax2/szymonk/runs
+
+training:
+  batch_size: 32
+  num_workers: 8
+  compile: true

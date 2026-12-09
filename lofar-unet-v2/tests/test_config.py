@@ -14,7 +14,13 @@ def test_default_and_cluster_configs_load():
 
     cluster = load_config(PROJECT_ROOT / "configs" / "cluster.yaml")
     assert cluster.paths.training_runs == "/datax2/szymon/runs"
+    assert cluster.train.batch_size == 16 and cluster.train.num_workers == 8
     assert cluster.modes["high_time"].filterbank_path == default.modes["high_time"].filterbank_path
+
+    cluster_irl = load_config(PROJECT_ROOT / "configs" / "cluster_irl.yaml")
+    assert cluster_irl.paths.training_runs == "/datax2/szymonk/runs"
+    assert cluster_irl.train.batch_size == 32 and cluster_irl.train.num_workers == 8 and cluster_irl.train.compile
+    assert cluster_irl.modes["high_time"].filterbank_path == default.modes["high_time"].filterbank_path
 
 
 def test_valid_training_overrides_coerce_types(tmp_path):

@@ -158,7 +158,7 @@ def _validation_distances(model, loader, device) -> tuple[np.ndarray, np.ndarray
     all_d: list[np.ndarray] = []
     all_y: list[np.ndarray] = []
     for img1, img2, labels in loader:
-        z1, z2 = model.embed(torch.cat([img1, img2]).float().to(device)).chunk(2)
+        z1, z2 = model.embed(torch.cat([img1, img2]).to(device, dtype=torch.float32, non_blocking=True)).chunk(2)
         all_d.append(F.pairwise_distance(z1, z2).cpu().numpy())
         all_y.append(labels.numpy())
     return np.concatenate(all_d), np.concatenate(all_y)
@@ -180,7 +180,7 @@ def _evaluate(model, loader, device, collect_examples: int = 0):
     examples: list[dict] = []
 
     for img1, img2, mask1, mask2, labels, snrs in loader:
-        x = torch.cat([img1, img2]).to(device)
+        x = torch.cat([img1, img2]).to(device, non_blocking=True)
         logits, z = model(x)
         z1, z2 = z.chunk(2)
         d = F.pairwise_distance(z1, z2)
@@ -281,7 +281,11 @@ def _run(
         mask_peak_fraction=cfg.mask_peak_fraction,
     )
     t_val = time.perf_counter()
-    val_loader = DataLoader(_cache_pairs(val_dataset, effective_bs, cfg.num_workers), batch_size=effective_bs)
+    val_loader = DataLoader(
+        _cache_pairs(val_dataset, effective_bs, cfg.num_workers),
+        batch_size=effective_bs,
+        pin_memory=(device.type == "cuda"),
+    )
     logger.info(f"Validation set: {cfg.n_val} pairs generated in {format_time(time.perf_counter() - t_val)}")
 
     # --- Model / loss / AMP --------------------------------------------- #
@@ -352,7 +356,9 @@ def _run(
             mask_peak_fraction=cfg.mask_peak_fraction,
             base_seed=cfg.seed + stage_idx * 1000,
         )
-        optimizer = optim.AdamW(model.parameters(), lr=stage.lr, weight_decay=cfg.weight_decay)
+        optimizer = optim.AdamW(
+            model.parameters(), lr=stage.lr, weight_decay=cfg.weight_decay, fused=(device.type == "cuda")
+        )
         scheduler = optim.lr_scheduler.LambdaLR(
             optimizer, _warmup_cosine(stage.epochs * steps_per_epoch, cfg.warmup_epochs * steps_per_epoch)
         )
@@ -485,7 +491,9 @@ def _run(
         mask_peak_fraction=cfg.mask_peak_fraction,
         quotas=EVAL_QUOTAS,
     )
-    eval_loader = DataLoader(eval_dataset, batch_size=effective_bs, num_workers=cfg.num_workers)
+    eval_loader = DataLoader(
+        eval_dataset, batch_size=effective_bs, num_workers=cfg.num_workers, pin_memory=(device.type == "cuda")
+    )
     distances, agreements, snrs, labels, examples = _evaluate(best_model, eval_loader, device, collect_examples=6)
     cases = np.array(eval_dataset.case_schedule)
 

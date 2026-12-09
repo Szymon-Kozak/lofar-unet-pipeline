@@ -1,7 +1,8 @@
-# Cluster overrides for blc00_swe / blc00_irl.
+# Cluster overrides for blc00_swe (Sweden, RTX 2080 Ti 11 GB).
 #
 # Keeps run outputs on /datax2 outside the git checkout so `git pull --ff-only`
-# always stays clean. Filterbank and site data roots come from config.py defaults.
+# always stays clean. Uses batch_size=16 (5.6 GiB peak VRAM in eager AMP) so
+# high_time and mid_res never OOM; batch_size=32 requires compile: true.
 #
 # Usage:
 #   python train.py --config configs/cluster.yaml --mode high_time --seeds 0 1 2
@@ -9,8 +10,6 @@
 paths:
   training_runs: /datax2/szymon/runs
 
-# Optional per-node overrides:
-# training:
-#   batch_size: 64
-#   num_workers: 8
-#   compile: true
+training:
+  batch_size: 16
+  num_workers: 8
